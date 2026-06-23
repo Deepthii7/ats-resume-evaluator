@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume Evaluator | AI-Powered Resume Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ATS<span class="brand-accent">Pro</span></span>
+    </div>
+    <div class="nav-tagline">AI-Powered Resume Intelligence</div>
+  </nav>
+
+  <!-- ── Hero Section ── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Powered by SBERT &amp; TF-IDF
+      </div>
+      <h1 class="hero-title">
+        Beat the ATS.<br>
+        <span class="hero-title-accent">Land the Interview.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Upload your resume and paste a job description. Our AI scores your
+        resume against the role using semantic understanding — not just keywords.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Main Upload Card ── -->
+  <main class="main-container">
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner hidden">
+      <span class="error-icon">⚠️</span>
+      <span id="error-text">An error occurred</span>
+      <button class="error-close" onclick="hideError()">✕</button>
+    </div>
+
+    <div class="upload-grid">
+
+      <!-- ─── Left: Resume Upload ─── -->
+      <div class="card upload-card">
+        <div class="card-header">
+          <div class="card-icon">📄</div>
+          <div>
+            <h2 class="card-title">Upload Resume(s)</h2>
+            <p class="card-subtitle">PDF or DOCX · Max 10MB each</p>
+          </div>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-text">Drag &amp; drop your resume here</p>
+          <p class="drop-subtext">or click to browse files</p>
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx" hidden>
+          <button class="btn-browse" onclick="document.getElementById('fileInput').click()">
+            Browse Files
+          </button>
+        </div>
+
+        <!-- File List -->
+        <div id="fileList" class="file-list hidden"></div>
+
+        <!-- Upload Progress -->
+        <div id="uploadProgress" class="upload-progress hidden">
+          <div class="progress-bar">
+            <div class="progress-fill" id="uploadFill"></div>
+          </div>
+          <span class="progress-label" id="uploadLabel">Uploading...</span>
+        </div>
+
+        <!-- Upload Button -->
+        <button class="btn-primary" id="uploadBtn" onclick="uploadFiles()" disabled>
+          <span class="btn-icon">⬆</span>
+          Upload Resume(s)
+        </button>
+      </div>
+
+      <!-- ─── Right: Job Description ─── -->
+      <div class="card jd-card">
+        <div class="card-header">
+          <div class="card-icon">💼</div>
+          <div>
+            <h2 class="card-title">Job Description</h2>
+            <p class="card-subtitle">Paste the full job description below</p>
+          </div>
+        </div>
+
+        <div class="jd-toolbar">
+          <button class="tool-btn" onclick="clearJD()" title="Clear">🗑 Clear</button>
+          <button class="tool-btn" onclick="pasteJD()" title="Paste from clipboard">📋 Paste</button>
+          <span class="char-count" id="charCount">0 characters</span>
+        </div>
+
+        <textarea
+          id="jobDescription"
+          class="jd-textarea"
+          placeholder="Paste the job description here...
+
+Example:
+We are looking for a Python Developer with experience in:
+• Flask / Django web frameworks
+• PostgreSQL and MongoDB databases
+• Docker and Kubernetes
+• REST API design
+• Agile development methodology
+..."
+          oninput="updateCharCount()"
+        ></textarea>
+
+        <div class="sample-btn-row">
+          <button class="btn-ghost" onclick="loadSampleJD()">Load Sample JD</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Analyze Button ── -->
+    <div class="analyze-section">
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeResumes()" disabled>
+        <span class="analyze-icon">🚀</span>
+        Analyze with AI
+        <span class="analyze-sub">TF-IDF + SBERT scoring</span>
+      </button>
+      <p class="analyze-hint">Upload at least one resume and add a job description to begin</p>
+    </div>
+
+    <!-- ── Loading Overlay ── -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="loading-card">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring delay-1"></div>
+          <div class="spinner-ring delay-2"></div>
+        </div>
+        <h3 class="loading-title">Analyzing Resume...</h3>
+        <div class="loading-steps">
+          <div class="step active" id="step1">📄 Extracting text</div>
+          <div class="step" id="step2">🔠 Computing TF-IDF</div>
+          <div class="step" id="step3">🧠 Running SBERT semantic analysis</div>
+          <div class="step" id="step4">🎯 Matching skills</div>
+          <div class="step" id="step5">✅ Finalizing results</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── How It Works ── -->
+    <section class="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📤</div>
+          <h3>Upload Resume</h3>
+          <p>Upload PDF or DOCX resumes. We extract all text automatically.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🔠</div>
+          <h3>TF-IDF Analysis</h3>
+          <p>Keyword frequency scoring using term frequency–inverse document frequency.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🧠</div>
+          <h3>SBERT Matching</h3>
+          <p>Semantic understanding using sentence transformers. Meaning, not just words.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">📊</div>
+          <h3>ATS Score</h3>
+          <p>Combined score: 40% TF-IDF + 60% SBERT. Plus skill gap analysis.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>ATS Resume Evaluator &copy; 2026 · Deepthii P · Built with Flask, SBERT &amp; scikit-learn</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

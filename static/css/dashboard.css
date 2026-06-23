@@ -1,0 +1,551 @@
+/* ================================================================
+   ATS Pro - Dashboard Stylesheet
+   ================================================================ */
+
+/* ── Dashboard Layout ─────────────────────────────────────────── */
+.dashboard-body { background: var(--bg); }
+
+.dash-header {
+  background: linear-gradient(135deg, #0f1929 0%, #1a3050 100%);
+  padding: 2.5rem 2.5rem 3.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.dash-header-content {}
+
+.dash-title {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.dash-subtitle {
+  font-size: 0.9rem;
+  color: #8eacc9;
+}
+
+.dash-summary-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.summary-chip {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+}
+.chip-analyzed { background: rgba(70,130,180,0.3); }
+.chip-top { background: rgba(0,201,167,0.25); border-color: rgba(0,201,167,0.4); }
+
+/* ── No Results ───────────────────────────────────────────────── */
+.no-results {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+.no-results-icon { font-size: 4rem; margin-bottom: 1rem; }
+.no-results h2 {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.no-results p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* ── Dashboard Main ───────────────────────────────────────────── */
+.dash-main {
+  max-width: 1280px;
+  margin: -40px auto 0;
+  padding: 0 2rem 4rem;
+}
+
+/* ── Resume Selector ──────────────────────────────────────────── */
+.resume-selector {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.resume-tab {
+  padding: 8px 20px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+.resume-tab:hover { border-color: var(--primary); color: var(--primary); }
+.resume-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(70,130,180,0.3);
+}
+
+/* ── Score Cards Row ──────────────────────────────────────────── */
+.score-cards-row {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .score-cards-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .score-cards-row { grid-template-columns: 1fr; }
+  .dash-main { padding: 0 1rem 3rem; }
+}
+
+/* ── Card Labels ──────────────────────────────────────────────── */
+.card-label {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── ATS Score Circle ─────────────────────────────────────────── */
+.score-circle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-circle-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1.25rem;
+}
+
+.score-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #e8f0f9;
+  stroke-width: 14;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: url(#scoreGradient);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-circle-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-value {
+  font-family: var(--font-head);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.score-pct {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.score-label-inner {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  color: var(--primary);
+}
+
+.score-breakdown {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.score-pill {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+.score-pill.tfidf { background: #e8f0f9; color: var(--primary-dark); }
+.score-pill.sbert { background: #e6fdf8; color: #0a8a72; }
+.score-pill span { display: block; opacity: 0.7; margin-bottom: 2px; }
+.score-pill strong { font-size: 1.05rem; font-weight: 700; }
+
+/* ── Skill Coverage Card ──────────────────────────────────────── */
+.skill-coverage-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-meter-wrap { margin-bottom: 1.25rem; }
+
+.skill-big-num {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.skill-meter-bar {
+  height: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.skill-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 10px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.skill-meter-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.skill-counts {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.skill-count-item {
+  flex: 1;
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.skill-count-item.matched { background: #e6fdf8; }
+.skill-count-item.missing { background: #fff5f5; }
+
+.count-num {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.skill-count-item.matched .count-num { color: var(--success); }
+.skill-count-item.missing .count-num { color: var(--danger); }
+
+.count-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Chart Card ───────────────────────────────────────────────── */
+.chart-card { display: flex; flex-direction: column; }
+
+.chart-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+/* ── Skills Row ───────────────────────────────────────────────── */
+.skills-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .skills-row { grid-template-columns: 1fr; }
+}
+
+/* ── Skills Card ──────────────────────────────────────────────── */
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tag-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag-count.missing { background: var(--danger); }
+
+.skills-tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.skills-tag-container::-webkit-scrollbar { width: 4px; }
+.skills-tag-container::-webkit-scrollbar-track { background: transparent; }
+.skills-tag-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.skill-tag {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.skill-tag.matched {
+  background: #e6fdf8;
+  color: #0a8a72;
+  border: 1px solid #a7f3e0;
+}
+
+.skill-tag.missing {
+  background: #fff5f5;
+  color: #c53030;
+  border: 1px solid #fed7d7;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Recommendations Card ─────────────────────────────────────── */
+.recs-card {
+  margin-bottom: 1.25rem;
+}
+
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin-top: 0;
+}
+
+.rec-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+  align-items: flex-start;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.rec-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+
+.rec-text {
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* ── Ranking Table ────────────────────────────────────────────── */
+.ranking-card { margin-bottom: 1.25rem; }
+
+.table-wrap { overflow-x: auto; }
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ranking-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+}
+
+.ranking-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.ranking-table tbody tr:hover td { background: #f0f7ff; }
+.ranking-table tbody tr:last-child td { border-bottom: none; }
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.rank-1 { background: #FFD700; color: #7a5c00; }
+.rank-2 { background: #C0C0C0; color: #4a4a4a; }
+.rank-3 { background: #CD7F32; color: #5c3000; }
+.rank-other { background: var(--bg); color: var(--text-muted); }
+
+.score-bar-cell { min-width: 120px; }
+
+.mini-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+.bar-tfidf { background: var(--primary); }
+.bar-sbert { background: #00C9A7; }
+.bar-final { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+.score-cell-val {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.view-btn {
+  padding: 6px 14px;
+  background: var(--primary-xlight);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+.view-btn:hover { background: var(--primary); color: white; }
+
+/* ── Report Section ───────────────────────────────────────────── */
+.report-section { margin-bottom: 2rem; }
+
+.report-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #0f1929, #1a3050);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.report-icon { font-size: 2.5rem; }
+
+.report-info { flex: 1; }
+
+.report-info h3 {
+  font-family: var(--font-head);
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.report-info p {
+  font-size: 0.82rem;
+  color: #8eacc9;
+  line-height: 1.5;
+}
+
+.btn-download {
+  padding: 12px 28px;
+  background: white;
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-download:hover {
+  background: var(--primary-xlight);
+  transform: translateY(-2px);
+}
+
+/* ── Score color states ───────────────────────────────────────── */
+.score-excellent { color: var(--success); }
+.score-good { color: #2980B9; }
+.score-fair { color: var(--warning); }
+.score-low { color: var(--danger); }
+
+/* ── Animation Delays ─────────────────────────────────────────── */
+.anim-delay-1 { animation-delay: 0.05s; }
+.anim-delay-2 { animation-delay: 0.10s; }
+.anim-delay-3 { animation-delay: 0.15s; }
+.anim-delay-4 { animation-delay: 0.20s; }
+.anim-delay-5 { animation-delay: 0.25s; }
+.anim-delay-6 { animation-delay: 0.30s; }
